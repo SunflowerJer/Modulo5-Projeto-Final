@@ -1,0 +1,52 @@
+{
+  "header": {
+    "title": "Banca Lado B",
+    "catalog": "Catálogo",
+    "cart": "Carrinho",
+    "login": "Login",
+    "register": "Cadastrar",
+    "logout": "Sair",
+    "admin": "Admin",
+    "language_pt": "PT",
+    "language_en": "EN"
+  },
+  "login": {
+    "title": "Login do Usuário",
+    "email": "Email",
+    "password": "Senha",
+    "button": "Entrar"
+  },
+  "register": {
+    "title": "Cadastro de Usuário",
+    "name": "Nome",
+    "email": "Email",
+    "password": "Senha",
+    "confirm": "Confirmar senha",
+    "type": "Tipo de usuário",
+    "button": "Cadastrar"
+  },
+  "catalog": {
+    "title": "Catálogo de DVDs",
+    "addToCart": "Adicionar ao carrinho",
+    "stock": "Estoque"
+  },
+  "cart": {
+    "title": "Carrinho de Compras",
+    "empty": "Seu carrinho está vazio.",
+    "clear": "Esvaziar carrinho",
+    "finish": "Finalizar compra",
+    "remove": "Remover",
+    "total": "Total"
+  },
+  "admin": {
+    "title": "Área Administrativa",
+    "addTitle": "Título do Filme*",
+    "addPrice": "Preço*",
+    "addStock": "Estoque*",
+    "addImage": "URL imagem",
+    "addButton": "Adicionar Filme",
+    "listTitle": "Catálogo de Filmes",
+    "edit": "Editar",
+    "remove": "Remover"
+  }
+}

@@ -1,0 +1,36 @@
+<div class="container py-4">
+  <h4 class="mb-4 text-center">Cadastrar DVD</h4>
+  <form (submit)="addItem(); $event.preventDefault()" class="mb-4">
+    <div class="row">
+      <div class="col-md-5 mb-2">
+        <input type="text" class="form-control" [(ngModel)]="title" name="title" placeholder="Título do DVD*" required>
+      </div>
+      <div class="col-md-3 mb-2">
+        <input type="number" class="form-control" [(ngModel)]="price" name="price" placeholder="Preço*" required>
+      </div>
+      <div class="col-md-2 mb-2">
+        <input type="number" class="form-control" [(ngModel)]="stock" name="stock" placeholder="Estoque*" required>
+      </div>
+      <div class="col-md-2 mb-2">
+        <input type="file" class="form-control" (change)="onImageChange($event)" accept="image/*">
+      </div>
+      <div class="col-12 mb-2">
+        <textarea class="form-control" [(ngModel)]="description" name="description" rows="2" placeholder="Descrição"></textarea>
+      </div>
+      <div class="col-12 text-center mb-2">
+        @if (imageUrl) {
+          <img [src]="imageUrl" alt="Preview" class="dvd-img-preview" />
+        }
+      </div>
+      <div class="col-12 text-center">
+        <button class="btn btn-success px-4" type="submit">Cadastrar DVD</button>
+      </div>
+    </div>
+    @if (error) {
+      <div class="alert alert-danger mt-2 text-center">{{error}}</div>
+    }
+    @if (success) {
+      <div class="alert alert-success mt-2 text-center">{{success}}</div>
+    }
+  </form>
+</div>

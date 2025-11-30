@@ -1,0 +1,90 @@
+<div class="container py-4">
+  <h3 class="mb-4 text-center">
+    {{ 'register.title' | translate }}
+  </h3>
+
+  @if (error) {
+    <div class="alert alert-danger text-center">
+      {{ error }}
+    </div>
+  }
+  @if (success) {
+    <div class="alert alert-success text-center">
+      {{ success }}
+    </div>
+  }
+
+  <form
+    (submit)="register(); $event.preventDefault()"
+    class="mx-auto"
+    style="max-width:400px;"
+  >
+    <div class="mb-3">
+      <label>
+        {{ 'register.email' | translate }}
+      </label>
+      <input
+        type="email"
+        [(ngModel)]="email"
+        name="email"
+        class="form-control"
+        required
+        [disabled]="submitting"
+      >
+    </div>
+
+    <div class="mb-3">
+      <label>
+        {{ 'register.password' | translate }}
+      </label>
+      <input
+        type="password"
+        [(ngModel)]="password"
+        name="password"
+        class="form-control"
+        required
+        [disabled]="submitting"
+      >
+    </div>
+
+    <div class="mb-3">
+      <label>
+        {{ 'register.confirm' | translate }}
+      </label>
+      <input
+        type="password"
+        [(ngModel)]="confirm"
+        name="confirm"
+        class="form-control"
+        required
+        [disabled]="submitting"
+      >
+    </div>
+
+    <div class="mb-3">
+      <label>
+        {{ 'register.type' | translate }}
+      </label>
+      <select
+        [(ngModel)]="userType"
+        name="userType"
+        class="form-control"
+        [disabled]="submitting"
+      >
+        <option value="user">
+          Usuário comum
+        </option>
+        <option value="admin">
+          Administrador
+        </option>
+      </select>
+    </div>
+
+    <button
+      class="btn btn-success w-100"
+      [disabled]="submitting"
+    >
+      {{ 'register.button' | translate }}
+    </button>
+  </form>
+</div>

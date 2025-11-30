@@ -1,0 +1,54 @@
+<div class="container py-4">
+  <h3 class="mb-4 text-center">
+    {{ 'catalog.title' | translate }}
+  </h3>
+
+  @if (loading) {
+    <div class="text-center my-4">
+      <div class="spinner-border text-light" role="status">
+        <span class="visually-hidden">Carregando...</span>
+      </div>
+    </div>
+  }
+
+  @if (error) {
+    <div class="alert alert-danger text-center">
+      {{ error }}
+    </div>
+  }
+
+  @if (!loading && !error) {
+    @defer (when items.length > 0) {
+      <div class="dvd-grid">
+        <app-card
+          *ngFor="let item of items"
+          [item]="item"
+        ></app-card>
+      </div>
+    } @placeholder {
+      <div class="row row-cols-1 row-cols-sm-2 row-cols-md-3 g-3">
+        <div class="col" *ngFor="let skeleton of [1,2,3]">
+          <div class="card bg-dark text-white border-0 placeholder-glow">
+            <div
+              class="card-img-top placeholder"
+              style="height: 180px; border-radius: 0.5rem;"
+            ></div>
+            <div class="card-body">
+              <h5 class="card-title placeholder col-6"></h5>
+              <p class="card-text placeholder col-9"></p>
+              <button
+                class="btn btn-secondary disabled placeholder col-6"
+              ></button>
+            </div>
+          </div>
+        </div>
+      </div>
+    } @loading {
+      <div class="text-center my-4">
+        <div class="spinner-border text-light" role="status">
+          <span class="visually-hidden">Carregando catálogo...</span>
+        </div>
+      </div>
+    }
+  }
+</div>

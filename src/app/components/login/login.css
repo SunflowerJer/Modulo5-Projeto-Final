@@ -1,0 +1,11 @@
+h3 {
+  color: #166fa6;
+  font-weight: 700;
+  margin-top: 8px;
+}
+form {
+  background: #1e293b09;
+  border-radius: 8px;
+  padding: 22px 16px 14px 16px;
+  box-shadow: 0 2px 8px #156fa62a;
+}

@@ -1,0 +1,11 @@
+.dvd-grid {
+  display: grid;
+  grid-template-columns: repeat(auto-fit, minmax(260px, 1fr));
+  gap: 32px;
+  margin-top: 24px;
+  margin-bottom: 32px;
+}
+h3 {
+  color: #156fa6;
+  font-weight: 700;
+}

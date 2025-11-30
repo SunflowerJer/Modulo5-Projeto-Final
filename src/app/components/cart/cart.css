@@ -1,0 +1,9 @@
+h3 {
+  color: #c27116;
+  font-weight: 700;
+}
+
+.list-group-item {
+  font-size: 1rem;
+  padding: 0.7rem 1rem;
+}

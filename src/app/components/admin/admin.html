@@ -1,0 +1,130 @@
+<div class="container py-4">
+  <h4 class="mb-4 text-center">
+    {{ 'admin.title' | translate }}
+  </h4>
+
+  <form
+    (submit)="addItem(); $event.preventDefault()"
+    class="mb-4"
+  >
+    <div class="row">
+      <div class="col-md-5 mb-2">
+        <input
+          type="text"
+          class="form-control"
+          [(ngModel)]="title"
+          name="title"
+          [placeholder]="'admin.addTitle' | translate"
+          required
+        >
+      </div>
+      <div class="col-md-3 mb-2">
+        <input
+          type="number"
+          class="form-control"
+          [(ngModel)]="price"
+          name="price"
+          [placeholder]="'admin.addPrice' | translate"
+          required
+        >
+      </div>
+      <div class="col-md-2 mb-2">
+        <input
+          type="number"
+          class="form-control"
+          [(ngModel)]="stock"
+          name="stock"
+          [placeholder]="'admin.addStock' | translate"
+          required
+        >
+      </div>
+      <div class="col-md-2 mb-2">
+        <input
+          type="text"
+          class="form-control"
+          [(ngModel)]="imageUrl"
+          name="imageUrl"
+          [placeholder]="'admin.addImage' | translate"
+        >
+      </div>
+      <div class="col-12 mb-2">
+        <textarea
+          class="form-control"
+          [(ngModel)]="description"
+          name="description"
+          rows="2"
+          placeholder="Descrição"
+        ></textarea>
+      </div>
+      <div class="col-12 text-center">
+        <button class="btn btn-primary px-4" type="submit">
+          {{ 'admin.addButton' | translate }}
+        </button>
+      </div>
+    </div>
+
+    @if (error) {
+      <div class="alert alert-danger mt-2">
+        {{ error }}
+      </div>
+    }
+    @if (success) {
+      <div class="alert alert-success mt-2">
+        {{ success }}
+      </div>
+    }
+  </form>
+
+  <app-confirm-modal
+    [show]="showModal"
+    message="Deseja realmente remover este item?"
+    (confirm)="confirmRemove()"
+    (cancel)="cancelRemove()"
+  ></app-confirm-modal>
+
+  @if (showEditModal) {
+    <app-item-edit
+      [item]="editItem"
+      [show]="showEditModal"
+      (save)="saveEdit($event)"
+      (close)="closeEditModal()"
+    ></app-item-edit>
+  }
+
+  <h5 class="mb-3">
+    {{ 'admin.listTitle' | translate }}
+  </h5>
+
+  <ul class="list-group">
+    @for (item of items; track item.id; let idx = $index) {
+      <li class="list-group-item d-flex align-items-center">
+        <img
+          [src]="item.imageUrl"
+          alt="{{ item.title }}"
+          style="width:48px;height:68px;object-fit:cover;border-radius:6px;margin-right:12px;"
+        >
+        <b class="flex-grow-1">
+          {{ item.title }}
+        </b>
+        <span class="mx-2">
+          R$ {{ item.price }}
+        </span>
+        <span class="mx-2">
+          {{ 'catalog.stock' | translate }}: {{ item.stock }}
+        </span>
+        <button
+          class="btn btn-sm btn-outline-primary ml-2"
+          (click)="openEditModal(item, idx)"
+        >
+          {{ 'admin.edit' | translate }}
+        </button>
+        <button
+          class="btn btn-sm btn-outline-danger ml-2"
+          (click)="openConfirmModal(item)"
+        >
+          {{ 'admin.remove' | translate }}
+        </button>
+      </li>
+    }
+  </ul>
+</div>

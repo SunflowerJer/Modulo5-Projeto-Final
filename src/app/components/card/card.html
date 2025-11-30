@@ -1,0 +1,100 @@
+<div class="dvd-card">
+  <div class="dvd-img-wrap">
+    <img [src]="item.imageUrl" class="dvd-img" alt="{{ item.title }}">
+    <span class="dvd-overlay">
+      <span class="dvd-title">{{ item.title }}</span>
+    </span>
+  </div>
+
+  <div class="dvd-info">
+    <p class="dvd-desc">
+      {{ item.description }}
+    </p>
+
+    <button
+      type="button"
+      class="dvd-more-link"
+      (click)="openDetails()"
+    >
+      Ver descrição
+    </button>
+
+    <div class="dvd-pricing">
+      <b>R$ {{ item.price }}</b>
+      <span class="dvd-stock">
+        {{ 'catalog.stock' | translate }}: {{ item.stock }}
+      </span>
+    </div>
+
+    @if (isAdmin) {
+      <div class="dvd-admin-actions">
+        <button
+          type="button"
+          class="dvd-admin-btn edit"
+          (click)="editItemFromCard()"
+        >
+          ✏️
+        </button>
+        <button
+          type="button"
+          class="dvd-admin-btn delete"
+          (click)="removeItemFromCard()"
+        >
+          🗑️
+        </button>
+      </div>
+    }
+
+    <button
+      class="dvd-btn"
+      (click)="addToCart()"
+      [disabled]="item.stock === 0"
+    >
+      <span class="btn-text">
+        {{ 'catalog.addToCart' | translate }}
+      </span>
+      <span class="btn-icon">🛒</span>
+    </button>
+
+    @if (addedToCart) {
+      <div class="dvd-added-alert">
+        Produto adicionado ao carrinho!
+      </div>
+    }
+  </div>
+</div>
+
+@if (showDetails) {
+  <div class="dvd-modal-backdrop" (click)="closeDetails()">
+    <div class="dvd-modal" (click)="$event.stopPropagation()">
+      <button
+        type="button"
+        class="dvd-modal-close"
+        (click)="closeDetails()"
+      >
+        ✕
+      </button>
+
+      <div class="dvd-modal-img-wrap">
+        <img [src]="item.imageUrl" alt="{{ item.title }}">
+      </div>
+
+      <h5 class="dvd-modal-title">
+        {{ item.title }}
+      </h5>
+
+      <p class="dvd-modal-desc">
+        {{ item.description }}
+      </p>
+
+      <div class="dvd-modal-footer">
+        <span class="dvd-modal-price">
+          R$ {{ item.price }}
+        </span>
+        <span class="dvd-modal-stock">
+          {{ 'catalog.stock' | translate }}: {{ item.stock }}
+        </span>
+      </div>
+    </div>
+  </div>
+}

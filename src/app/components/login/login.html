@@ -1,0 +1,71 @@
+@if (!loggedIn) {
+  <div class="container py-4">
+    <h3 class="mb-4 text-center">
+      {{ 'login.title' | translate }}
+    </h3>
+
+    @if (error) {
+      <div class="alert alert-danger text-center">
+        {{ error }}
+      </div>
+    }
+    @if (success) {
+      <div class="alert alert-success text-center">
+        {{ success }}
+      </div>
+    }
+
+    <form
+      (submit)="login(); $event.preventDefault()"
+      class="mx-auto"
+      style="max-width:400px;"
+    >
+      <div class="mb-3">
+        <label>
+          {{ 'login.email' | translate }}
+        </label>
+        <input
+          type="email"
+          [(ngModel)]="email"
+          name="email"
+          class="form-control"
+          required
+        >
+      </div>
+
+      <div class="mb-3">
+        <label>
+          {{ 'login.password' | translate }}
+        </label>
+        <input
+          type="password"
+          [(ngModel)]="password"
+          name="password"
+          class="form-control"
+          required
+        >
+      </div>
+
+      <button class="btn btn-primary w-100">
+        {{ 'login.button' | translate }}
+      </button>
+    </form>
+  </div>
+}
+@if (loggedIn) {
+  <div class="container py-4">
+    <div class="alert alert-success text-center">
+      {{ 'login.title' | translate }},
+      {{ email }}!<br>
+      Você está logado
+      @if (userType === 'admin') {
+        <span class="badge bg-danger ms-2">Administrador</span>
+      }
+    </div>
+    <div class="text-center">
+      <button class="btn btn-secondary mt-2" (click)="logout()">
+        {{ 'header.logout' | translate }}
+      </button>
+    </div>
+  </div>
+}

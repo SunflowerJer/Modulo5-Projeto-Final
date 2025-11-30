@@ -1,0 +1,8 @@
+.list-group-item {
+  padding: 0.7rem 1rem;
+}
+form input,
+form textarea {
+  font-size: 1rem;
+  border-radius: 6px;
+}

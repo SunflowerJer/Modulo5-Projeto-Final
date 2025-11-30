@@ -1,0 +1,64 @@
+<div class="container py-4">
+  <h3 class="mb-4 text-center">
+    {{ 'cart.title' | translate }}
+  </h3>
+
+  @if (error) {
+    <div class="alert alert-danger text-center">
+      {{ error }}
+    </div>
+  }
+
+  @if (success) {
+    <div class="alert alert-success text-center">
+      {{ success }}
+    </div>
+  }
+
+  @if (cart.length === 0 && !success) {
+    <div class="alert alert-info text-center">
+      {{ 'cart.empty' | translate }}
+    </div>
+  }
+
+  @if (cart.length > 0) {
+    <ul class="list-group mb-3">
+      @for (entry of cart; track entry.item.id) {
+        <li class="list-group-item d-flex align-items-center">
+          <img
+            [src]="entry.item.imageUrl"
+            style="width:48px;height:68px;border-radius:6px;margin-right:12px;"
+          >
+          <div class="flex-grow-1">
+            <b>{{ entry.item.title }}</b><br>
+            R$ {{ entry.item.price }} x {{ entry.quantity }}
+          </div>
+          <span class="mx-3">
+            R$ {{ entry.item.price * entry.quantity }}
+          </span>
+          <button
+            class="btn btn-outline-danger btn-sm"
+            (click)="removeItem($index)"
+          >
+            {{ 'cart.remove' | translate }}
+          </button>
+        </li>
+      }
+    </ul>
+
+    <div class="text-end mb-3">
+      <b>
+        {{ 'cart.total' | translate }}: R$ {{ total }}
+      </b>
+    </div>
+
+    <div class="text-end">
+      <button class="btn btn-warning me-2" (click)="clearCart()">
+        {{ 'cart.clear' | translate }}
+      </button>
+      <button class="btn btn-success" (click)="finalizePurchase()">
+        {{ 'cart.finish' | translate }}
+      </button>
+    </div>
+  }
+</div>

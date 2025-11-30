@@ -1,0 +1,304 @@
+.dvd-card {
+  max-width: 260px;
+  margin: 0 auto 24px auto;
+  background: #181f2a;
+  border-radius: 16px;
+  box-shadow: 0 7px 26px #156fa63a;
+  overflow: hidden;
+  display: flex;
+  flex-direction: column;
+  align-items: center;
+  transition: box-shadow 0.32s;
+  position: relative;
+}
+
+.dvd-card:hover {
+  box-shadow: 0 18px 44px #156fa699;
+}
+
+.dvd-img-wrap {
+  width: 100%;
+  height: 230px;
+  display: flex;
+  align-items: stretch;
+  justify-content: center;
+  overflow: hidden;
+  position: relative;
+  background: #2c3650;
+}
+
+.dvd-img {
+  width: 100%;
+  height: 100%;
+  object-fit: cover;
+  border-bottom: 1px solid #272f3e;
+  transition: transform 0.4s cubic-bezier(.28, 1.5, .5, 1.1), box-shadow 0.2s;
+}
+
+.dvd-card:hover .dvd-img {
+  transform: scale(1.08) translateY(-5px);
+  box-shadow: 0 11px 30px #156fa644;
+  filter: brightness(1.1) contrast(1.18);
+}
+
+.dvd-overlay {
+  position: absolute;
+  left: 0;
+  right: 0;
+  bottom: 0;
+  background: linear-gradient(90deg, #156fa666 40%, #181f2acc 100%);
+  padding: 0 0 9px 0;
+  text-align: center;
+}
+
+.dvd-title {
+  color: #fff;
+  font-size: 1.07rem;
+  font-weight: 600;
+  letter-spacing: 0.5px;
+  padding: 4px 10px;
+  border-radius: 7px;
+  backdrop-filter: blur(2px);
+  text-shadow: 0 2px 16px #0006;
+}
+
+.dvd-info {
+  width: 100%;
+  padding: 16px 16px 18px 16px;
+  text-align: center;
+  background: rgba(255, 255, 255, 0.04);
+  border-bottom-left-radius: 16px;
+  border-bottom-right-radius: 16px;
+  box-shadow: 0 -2px 15px #156fa61a inset;
+  height: 190px;
+  display: flex;
+  flex-direction: column;
+  justify-content: space-between;
+}
+
+.dvd-desc {
+  color: #e1e9f5;
+  font-size: 0.9rem;
+  font-weight: 400;
+  margin-bottom: 4px;
+  max-height: 3.8em;
+  overflow: hidden;
+  text-overflow: ellipsis;
+  display: -webkit-box;
+  -webkit-line-clamp: 3;
+  line-clamp: 3;
+  -webkit-box-orient: vertical;
+}
+
+.dvd-more-link {
+  background: none;
+  border: none;
+  color: #7dd3fc;
+  font-size: 0.78rem;
+  text-decoration: underline;
+  cursor: pointer;
+  margin-bottom: 8px;
+  padding: 0;
+}
+
+.dvd-pricing {
+  font-size: 1.09rem;
+  margin-bottom: 8px;
+  display: flex;
+  justify-content: center;
+  gap: 1.25em;
+  align-items: center;
+  color: #ffd783;
+  font-weight: 700;
+  filter: drop-shadow(0 2px 0 #15151533);
+}
+
+.dvd-stock {
+  background: #156fa6da;
+  color: #fff;
+  font-weight: 600;
+  font-size: 0.89em;
+  padding: 2px 10px 2.5px 10px;
+  border-radius: 7px;
+  letter-spacing: 0.4px;
+}
+
+.dvd-btn {
+  width: 100%;
+  background: linear-gradient(90deg, #e1b45e 60%, #156fa6 100%);
+  color: #23282b;
+  padding: 11px 0;
+  border: none;
+  border-radius: 9px;
+  font-weight: 700;
+  font-size: 1rem;
+  cursor: pointer;
+  transition: background 0.22s, transform 0.23s;
+  margin-top: 4px;
+  box-shadow: 0 5px 12px #156fa645;
+  display: flex;
+  justify-content: center;
+  align-items: center;
+  gap: 0.75em;
+  letter-spacing: 0.04em;
+}
+
+.dvd-btn:hover:not(:disabled) {
+  background: linear-gradient(90deg, #ffd783 70%, #1874ca 100%);
+  transform: scale(1.04);
+  color: #176fa7;
+  box-shadow: 0 8px 20px #156fa680;
+}
+
+.dvd-btn:disabled {
+  background: #555;
+  color: #aaa;
+  cursor: not-allowed;
+  opacity: 0.77;
+}
+
+.btn-icon {
+  font-size: 1.12em;
+}
+
+.dvd-added-alert {
+  margin-top: 6px;
+  padding: 4px 8px;
+  font-size: 0.78rem;
+  border-radius: 999px;
+  background: rgba(22, 163, 74, 0.18);
+  color: #bbf7d0;
+  border: 1px solid rgba(34, 197, 94, 0.7);
+}
+
+
+.dvd-modal-backdrop {
+  position: fixed;
+  inset: 0;
+  background: rgba(15, 23, 42, 0.65);
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  z-index: 50;
+}
+
+.dvd-modal {
+  background: #020617;
+  color: #e5e7eb;
+  max-width: 480px;
+  width: 90vw;
+  border-radius: 16px;
+  box-shadow: 0 20px 60px rgba(0, 0, 0, 0.9);
+  padding: 16px 18px 18px 18px;
+  position: relative;
+}
+
+.dvd-modal-close {
+  position: absolute;
+  top: 8px;
+  right: 10px;
+  background: none;
+  border: none;
+  color: #e5e7eb;
+  font-size: 1.1rem;
+  cursor: pointer;
+}
+
+.dvd-modal-img-wrap {
+  width: 100%;
+  max-height: 220px;
+  overflow: hidden;
+  border-radius: 10px;
+  margin-bottom: 12px;
+}
+
+.dvd-modal-img-wrap img {
+  width: 100%;
+  height: 100%;
+  object-fit: cover;
+}
+
+.dvd-modal-title {
+  font-size: 1.1rem;
+  font-weight: 700;
+  margin-bottom: 8px;
+}
+
+.dvd-modal-desc {
+  font-size: 0.95rem;
+  line-height: 1.4;
+  max-height: 220px;
+  overflow-y: auto;
+  margin-bottom: 10px;
+}
+
+.dvd-modal-footer {
+  display: flex;
+  justify-content: space-between;
+  align-items: center;
+  font-weight: 600;
+}
+
+.dvd-modal-price {
+  color: #facc15;
+}
+
+.dvd-modal-stock {
+  background: #156fa6da;
+  padding: 3px 10px;
+  border-radius: 999px;
+  font-size: 0.85rem;
+}
+
+@media (max-width: 600px) {
+  .dvd-card {
+    max-width: 96vw;
+  }
+
+  .dvd-img-wrap {
+    height: 51vw;
+  }
+
+  .dvd-info {
+    height: 190px;
+  }
+
+  .dvd-modal {
+    max-width: 95vw;
+  }
+}
+
+.dvd-admin-actions {
+  display: flex;
+  justify-content: center;
+  gap: 0.5rem;
+  margin-bottom: 6px;
+}
+
+.dvd-admin-btn {
+  width: 30px;
+  height: 30px;
+  border-radius: 999px;
+  border: none;
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  font-size: 0.9rem;
+  cursor: pointer;
+  transition: transform 0.15s, box-shadow 0.15s, background 0.15s;
+}
+
+.dvd-admin-btn.edit {
+  background: #2563eb;
+  color: #e5e7eb;
+}
+
+.dvd-admin-btn.delete {
+  background: #b91c1c;
+  color: #fee2e2;
+}
+
+.dvd-admin-btn:hover {
+  transform: scale(1.05);
+  box-shadow: 0 0 8px rgba(15, 23, 42, 0.8);
+}

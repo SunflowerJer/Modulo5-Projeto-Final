@@ -1,0 +1,32 @@
+@if (show) {
+  <div class="modal-backdrop"></div>
+  <div class="modal-edit">
+    <div class="modal-body">
+      <h5 class="mb-3">Editar Filme</h5>
+      @if (error) {
+        <div class="alert alert-danger">{{ error }}</div>
+      }
+      <form (submit)="submit(); $event.preventDefault()">
+        <div class="mb-2">
+          <input type="text" class="form-control" [(ngModel)]="tmpItem.title" placeholder="Título" required>
+        </div>
+        <div class="mb-2">
+          <input type="number" class="form-control" [(ngModel)]="tmpItem.price" placeholder="Preço" required>
+        </div>
+        <div class="mb-2">
+          <input type="number" class="form-control" [(ngModel)]="tmpItem.stock" placeholder="Estoque" required>
+        </div>
+        <div class="mb-2">
+          <input type="text" class="form-control" [(ngModel)]="tmpItem.imageUrl" placeholder="URL da Imagem">
+        </div>
+        <div class="mb-2">
+          <textarea class="form-control" [(ngModel)]="tmpItem.description" rows="2" placeholder="Descrição"></textarea>
+        </div>
+        <div class="d-flex gap-2 mt-3 justify-content-end">
+          <button type="submit" class="btn btn-primary">Salvar</button>
+          <button type="button" class="btn btn-secondary" (click)="cancel()">Cancelar</button>
+        </div>
+      </form>
+    </div>
+  </div>
+}
